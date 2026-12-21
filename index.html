@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اللورد للألبسة الرجالية | LORD — صفحة الروابط الرسمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg-pure: #050507;
+      --card-bg: rgba(14, 15, 22, 0.94);
+      --gold: #f5d07a;
+      --gold-bright: #fff3c4;
+      --gold-deep: #b88428;
+      --border: rgba(245, 208, 122, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(245, 208, 122, 0.16), transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(184, 132, 40, 0.1), transparent 45%),
+        var(--bg-pure);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 44px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* الدوائر الذهبية المضيئة 60fps */
+    .glow-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .glow-ring {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      width: 140px;
+      height: 140px;
+      margin-left: -70px;
+      margin-top: -70px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 208, 122, 0.25);
+      box-shadow: 0 0 22px rgba(245, 208, 122, 0.18), inset 0 0 14px rgba(245, 208, 122, 0.1);
+      will-change: transform, opacity;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 455px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .main-card {
+      width: 100%;
+      background: linear-gradient(165deg, var(--card-bg), rgba(6, 7, 10, 0.99));
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 0 16px 24px;
+      overflow: hidden;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.9), 0 0 38px rgba(245, 208, 122, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .cover-banner {
+      width: calc(100% + 32px);
+      height: 170px;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .cover-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      background: #ffffff;
+    }
+
+    .avatar-outer {
+      width: 122px;
+      height: 122px;
+      margin-top: -66px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-deep));
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 208, 122, 0.45);
+      will-change: transform;
+      position: relative;
+      z-index: 3;
+    }
+
+    .avatar-crop {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #ffffff;
+      border: 2px solid #090a0e;
+    }
+
+    .avatar-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .brand-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    h1 {
+      font-size: 1.48rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold), #e5a93c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .bio-box {
+      width: 100%;
+      background: rgba(22, 24, 34, 0.92);
+      border: 1px solid rgba(245, 208, 122, 0.28);
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.8;
+      color: #f1f5f9;
+      text-align: center;
+    }
+
+    .bio-box strong { color: var(--gold); }
+
+    .section-title {
+      width: 100%;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 4px;
+      margin-top: 2px;
+    }
+
+    .links-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-link {
+      width: 100%;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.16s ease;
+    }
+
+    .btn-link:hover { transform: translateY(-2px); }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .btn-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .tag-pill {
+      direction: ltr;
+      font-size: 0.72rem;
+      font-weight: 900;
+      background: rgba(0, 0, 0, 0.32);
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .btn-store {
+      background: linear-gradient(90deg, #b88428, #f5d07a, #fde68a);
+      color: #140f04;
+      border-color: rgba(255, 243, 196, 0.7);
+    }
+
+    .btn-trendyol { background: linear-gradient(90deg, #ea580c, #f97316, #fb923c); color: #ffffff; }
+    .btn-fb { background: linear-gradient(90deg, #1d4ed8, #2563eb, #60a5fa); color: #ffffff; }
+    .btn-ig { background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045); color: #ffffff; }
+    .btn-wa { background: linear-gradient(90deg, #15803d, #22c55e, #4ade80); color: #04180c; }
+
+    .btn-tt-main {
+      background: linear-gradient(90deg, #be123c, #e11d48, #0284c7);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .btn-tt {
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-color: rgba(245, 208, 122, 0.32);
+    }
+
+    .footer-area {
+      width: 100%;
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(245, 208, 122, 0.22);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .rights-bar {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rights-wa {
+      text-decoration: none;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #86efac;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-stage" id="glowStage"></div>
+
+  <main class="shell">
+    <section class="main-card">
+      <div class="cover-banner">
+        <img src="9661.jpg" alt="" onerror="this.onerror=null;this.src=lordFallback();" />
+      </div>
+
+      <div class="avatar-outer" id="avatarOuter">
+        <div class="avatar-crop">
+          <img src="9661.jpg" alt="" onerror="this.onerror=null;this.src=lordFallback();" />
+        </div>
+      </div>
+
+      <header class="brand-header">
+        <h1>اللورد للألبسة الرجالية | LORD 👑</h1>
+        <div class="brand-sub">إسطنبول آسيا، سلطان بيلي، شارع سورين 🇹🇷</div>
+      </header>
+
+      <div class="bio-box">
+        <strong>بيع الألبسة بالجملة والمفرق • شحن دولي لكافة أنحاء العالم 🌍</strong><br />
+        يوجد نسائي ورجالي • جودة عالية وأسعار منافسة 💎
+      </div>
+
+      <!-- المتاجر والروابط الأساسية -->
+      <nav class="links-list">
+        <a class="btn-link btn-store" href="https://lord-store-two.vercel.app/" target="_blank" rel="noopener">
+          <span class="btn-left">
+            <i class="fa-solid fa-store fa-lg"></i>
+            <span class="btn-title">المتجر الإلكتروني الرسمي (LORD STORE)</span>
+          </span>
+          <i class="fa-solid fa-arrow-up-left-from-square"></i>
+        </a>
+
+        <a class="btn-link btn-trendyol" href="https://ty.gl/oo3fnmyz0dyxz" target="_blank" rel="noopener">
+          <span class="btn-left">
+            <i class="fa-solid fa-bag-shopping fa-lg"></i>
+            <span class="btn-title">متجرنا على ترينديول (Trendyol)</span>
+          </span>
+          <i class="fa-solid fa-chevron-left"></i>
+        </a>
+
+        <a class="btn-link btn-wa" href="https://wa.me/905385626172" target="_blank" rel="noopener">
+          <span class="btn-left">
+            <i class="fa-brands fa-whatsapp fa-lg"></i>
+            <span class="btn-title">تواصل واتساب حصراً</span>
+          </span>
+          <span class="tag-pill">+90 538 562 6172</span>
+        </a>
+
+        <a class="btn-link btn-fb" href="https://www.facebook.com/share/1AXUNaTxMo/" target="_blank" rel="noopener">
+          <span class="btn-left">
+            <i class="fa-brands fa-facebook fa-lg"></i>
+            <span class="btn-title">صفحة فيسبوك الرسمية</span>
+          </span>
+          <i class="fa-solid fa-chevron-left"></i>
+        </a>
+
+        <a class="btn-link btn-ig" href="https://www.instagram.com/hlalmhnd00?bqrl=czd4aXI4NGtjcDJ2" target="_blank" rel="noopener">
+          <span class="btn-left">
+            <i class="fa-brands fa-instagram fa-lg"></i>
+            <span class="btn-title">حساب إنستغرام الرسمي</span>
+          </span>
+          <i class="fa-solid fa-chevron-left"></i>
+        </a>
+      </nav>
+
+      <!-- قسم صفحات تيك توك للورد مرتبة من الأكثر متابعين -->
+      <div class="section-title">
+        <i class="fa-brands fa-tiktok"></i> صفحات تيك توك (الأكثر متابعين أولاً)
+      </div>
+
+      <nav class="links-list">
+        <a class="btn-link btn-tt-main" href="https://www.tiktok.com/@mhandhlal?_r=1&_d=f4k83f1hk3bfeb&sec_uid=MS4wLjABAAAAt79VasBE6qnLjNPYZQT28N6klbVLsUt-ipAEhWkeaYe8GVo6Y9yZczwLav4yWp5V&share_author_id=6842064142078477317&sharer_language=ar&source=h5_t&u_code=efbfcg2gg5gil8&timestamp=1797782602&user_id=7396353614686618657&sec_user_id=MS4wLjABAAAA64A3eOZzjO31chxX_IAaMusPrkftPai1VJaRusZKE5vdDU1geUwHQwW68-lN5YcU&item_author_type=2&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7720330462804428583&share_link_id=205ab07f-fa37-4ef4-a008-0fe7258d3b36&share_app_id=1180&ugbiz_name=ACCOUNT&ug_btm=b2001%2Cb5836&social_share_type=5&share_enter_from=others_homepage&item_author_type=2&enable_checksum=1" target="_blank" rel="noopener">
+          <span class="btn-left">
+            <i class="fa-solid fa-crown fa-lg"></i>
+            <span class="btn-text-col">
+              <span class="btn-title">اللورد للالبسة الرجالية (@mhandhlal)</span>
+              <span class="btn-desc">الصفحة الرئيسية • 236.9 ألف إعجاب</span>
+            </span>
+          </span>
+          <span class="tag-pill">68.2K</span>
+        </a>
+
+        <a class="btn-link btn-tt" href="https://www.tiktok.com/@user8158276223165" target="_blank" rel="noopener">
+          <span class="btn-left">
+            <i class="fa-brands fa-tiktok fa-lg"></i>
+            <span class="btn-text-col">
+              <span class="btn-title">صفحة اللورد الاحتياطية</span>
+              <span class="btn-desc">@user8158276223165</span>
+            </span>
+          </span>
+          <span class="tag-pill">23 متابع</span>
+        </a>
+
+        <a class="btn-link btn-tt" href="https://www.tiktok.com/@.lord160?_r=1&_t=ZG-9CO4llWRyLP" target="_blank" rel="noopener">
+          <span class="btn-left">
+            <i class="fa-solid fa-boxes-stacked fa-lg"></i>
+            <span class="btn-text-col">
+              <span class="btn-title">جملة LORD (@.lord160)</span>
+              <span class="btn-desc">بيع الألبسة بالجملة فقط</span>
+            </span>
+          </span>
+          <span class="tag-pill">جملة</span>
+        </a>
+      </nav>
+
+      <footer class="footer-area">
+        <div class="footer-note">👑 اللورد للألبسة الرجالية — جودة عالية وأسعار منافسة 👑</div>
+        <div class="rights-bar">
+          <span>حقوق محفوظة تواصل اسهل لك</span>
+          <a class="rights-wa" href="https://wa.me/963980630704" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> +963 980 630 704
+          </a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    function lordFallback() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+        <rect width="400" height="400" fill="#ffffff"/>
+        <path d="M125 140 L150 90 L200 128 L250 90 L275 140 Z" fill="#eab308" stroke="#854d0e" stroke-width="4"/>
+        <text x="200" y="220" fill="#111827" font-family="sans-serif" font-size="68" font-weight="900" letter-spacing="4" text-anchor="middle">LORD</text>
+        <rect x="60" y="255" width="280" height="48" rx="24" fill="#f5d07a" stroke="#b45309" stroke-width="3"/>
+        <text x="200" y="287" fill="#111827" font-family="sans-serif" font-size="22" font-weight="900" text-anchor="middle">اللورد للألبسة الرجالية</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const stage = document.getElementById('glowStage');
+    const avatarOuter = document.getElementById('avatarOuter');
+
+    const rings = [];
+    for (let i = 0; i < 4; i++) {
+      const r = document.createElement('div');
+      r.className = 'glow-ring';
+      stage.appendChild(r);
+      rings.push({ el: r, phase: i / 4 });
+    }
+
+    let last = performance.now();
+    let elapsed = 0;
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      elapsed += dt;
+
+      for (let i = 0; i < rings.length; i++) {
+        const rg = rings[i];
+        rg.phase = (rg.phase + dt * 0.2) % 1;
+        const p = rg.phase;
+        const scale = 0.7 + p * 4.8;
+        const op = Math.sin(p * Math.PI) * 0.5;
+        rg.el.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(3)})`;
+        rg.el.style.opacity = op.toFixed(3);
+      }
+
+      const bob = Math.sin(elapsed * 2.2) * 3;
+      avatarOuter.style.transform = `translate3d(0, ${bob.toFixed(2)}px, 0)`;
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
